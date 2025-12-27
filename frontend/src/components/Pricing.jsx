@@ -36,30 +36,30 @@ const Pricing = () => {
   };
 
   return (
-    <section id="pricing" className="py-20 bg-[#C1E8FF]/20 dark:bg-[#052659]/30">
+    <section id="pricing" className="py-20 bg-gradient-to-b from-[#C1E8FF]/20 to-white dark:from-[#052659]/30 dark:to-[#021024]">
       <div className="container mx-auto px-4">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-[#021024] dark:text-[#C1E8FF] mb-4">
+        <div className="text-center max-w-3xl mx-auto mb-16 fade-in">
+          <h2 className="text-4xl md:text-5xl font-bold text-[#021024] dark:text-[#C1E8FF] mb-4 transition-colors">
             Pricing Plans
           </h2>
-          <p className="text-lg text-[#052659] dark:text-[#7DA0CA] mb-6">
+          <p className="text-lg text-[#052659] dark:text-[#7DA0CA] mb-6 transition-colors">
             Transparent pricing for your digital transformation.
           </p>
 
           {/* Currency Toggle */}
-          <div className="inline-flex items-center gap-4 bg-white dark:bg-[#021024] p-2 rounded-lg shadow-md">
+          <div className="inline-flex items-center gap-4 bg-white/80 dark:bg-[#052659]/60 backdrop-blur-sm p-2 rounded-xl shadow-lg border border-[#5483B3]/20">
             <Button
               onClick={() => setCurrency('USD')}
               variant={currency === 'USD' ? 'default' : 'ghost'}
-              className={currency === 'USD' ? 'bg-[#5483B3]' : ''}
+              className={`transition-all duration-300 ${currency === 'USD' ? 'bg-[#5483B3] hover:bg-[#7DA0CA] shadow-md' : 'hover:bg-[#5483B3]/10'}`}
             >
               USD ($)
             </Button>
             <Button
               onClick={() => setCurrency('PHP')}
               variant={currency === 'PHP' ? 'default' : 'ghost'}
-              className={currency === 'PHP' ? 'bg-[#5483B3]' : ''}
+              className={`transition-all duration-300 ${currency === 'PHP' ? 'bg-[#5483B3] hover:bg-[#7DA0CA] shadow-md' : 'hover:bg-[#5483B3]/10'}`}
             >
               PHP (₱)
             </Button>
@@ -71,14 +71,14 @@ const Pricing = () => {
           {pricingPlans.map((plan) => (
             <Card
               key={plan.id}
-              className={`relative overflow-hidden border-2 transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 ${
+              className={`relative overflow-hidden border-2 transition-all duration-500 hover:shadow-2xl hover:-translate-y-3 ${
                 plan.featured
-                  ? 'border-[#5483B3] shadow-xl scale-105'
-                  : 'border-transparent shadow-lg bg-white dark:bg-[#021024]'
-              }`}
+                  ? 'border-[#5483B3] shadow-2xl scale-105 bg-gradient-to-br from-white to-[#C1E8FF]/30 dark:from-[#052659]/80 dark:to-[#021024]'
+                  : 'border-[#7DA0CA]/30 shadow-lg bg-white dark:bg-[#052659]/50'
+              } backdrop-blur-sm`}
             >
               {plan.featured && (
-                <div className="absolute top-0 right-0 bg-[#5483B3] text-white px-4 py-1 text-sm font-semibold">
+                <div className="absolute top-0 right-0 bg-gradient-to-r from-[#5483B3] to-[#7DA0CA] text-white px-4 py-1 text-sm font-semibold shadow-lg">
                   Popular
                 </div>
               )}
