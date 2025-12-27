@@ -84,18 +84,18 @@ const Pricing = () => {
               )}
 
               <CardHeader className="text-center pb-8">
-                <CardTitle className="text-3xl text-[#021024] dark:text-[#C1E8FF] mb-2">
+                <CardTitle className="text-3xl text-[#021024] dark:text-[#C1E8FF] mb-2 transition-colors">
                   {plan.name}
                 </CardTitle>
-                <CardDescription className="text-[#052659] dark:text-[#7DA0CA]">
+                <CardDescription className="text-[#052659] dark:text-[#7DA0CA] transition-colors">
                   {plan.description}
                 </CardDescription>
                 <div className="mt-6">
-                  <span className="text-4xl font-bold text-[#5483B3]">
+                  <span className="text-4xl font-bold text-[#5483B3] dark:text-[#7DA0CA] transition-colors">
                     {formatPrice(plan)}
                   </span>
                   {plan.priceUSD !== null && (
-                    <span className="text-[#052659] dark:text-[#7DA0CA] ml-2">/ project</span>
+                    <span className="text-[#052659] dark:text-[#7DA0CA] ml-2 transition-colors">/ project</span>
                   )}
                 </div>
               </CardHeader>
@@ -104,19 +104,19 @@ const Pricing = () => {
                 <ul className="space-y-4 mb-8">
                   {plan.features.map((feature, index) => (
                     <li key={index} className="flex items-start gap-3">
-                      <Check className="h-5 w-5 text-[#5483B3] flex-shrink-0 mt-0.5" />
-                      <span className="text-[#052659] dark:text-[#7DA0CA]">{feature}</span>
+                      <Check className="h-5 w-5 text-[#5483B3] dark:text-[#7DA0CA] flex-shrink-0 mt-0.5 transition-colors" />
+                      <span className="text-[#052659] dark:text-[#7DA0CA] transition-colors">{feature}</span>
                     </li>
                   ))}
                 </ul>
 
                 <Button
                   onClick={scrollToContact}
-                  className={`w-full ${
+                  className={`w-full transition-all duration-300 shadow-lg hover:shadow-xl ${
                     plan.featured
                       ? 'bg-[#5483B3] hover:bg-[#7DA0CA]'
                       : 'bg-[#052659] hover:bg-[#5483B3]'
-                  } text-white transition-colors`}
+                  } text-white`}
                 >
                   {plan.priceUSD === null ? 'Contact Us' : 'Get Started'}
                 </Button>
