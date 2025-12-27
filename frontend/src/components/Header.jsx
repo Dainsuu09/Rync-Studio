@@ -96,7 +96,7 @@ const Header = () => {
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden py-4 bg-white dark:bg-[#021024] border-t border-[#7DA0CA]/20">
+          <div className="md:hidden py-4 bg-white/95 dark:bg-[#021024]/95 backdrop-blur-xl border-t border-[#7DA0CA]/20 shadow-2xl">
             <nav className="flex flex-col space-y-4">
               {navItems.map((item) => (
                 <button
