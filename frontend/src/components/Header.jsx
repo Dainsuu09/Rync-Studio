@@ -66,12 +66,12 @@ const Header = () => {
               onClick={toggleTheme}
               variant="ghost"
               size="icon"
-              className="rounded-full"
+              className="rounded-full hover:bg-[#5483B3]/20 dark:hover:bg-[#7DA0CA]/20 transition-all duration-300"
             >
               {theme === 'dark' ? (
-                <Sun className="h-5 w-5" />
+                <Sun className="h-5 w-5 text-[#C1E8FF]" />
               ) : (
-                <Moon className="h-5 w-5" />
+                <Moon className="h-5 w-5 text-[#052659]" />
               )}
             </Button>
 
