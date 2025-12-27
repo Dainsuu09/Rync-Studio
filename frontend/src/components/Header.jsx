@@ -77,7 +77,7 @@ const Header = () => {
 
             <Button
               onClick={() => scrollToSection('#contact')}
-              className="hidden md:inline-flex bg-[#052659] hover:bg-[#5483B3] text-white transition-colors"
+              className="hidden md:inline-flex bg-[#052659] hover:bg-[#5483B3] text-white transition-all duration-300 shadow-lg hover:shadow-2xl"
             >
               Get Started
             </Button>
