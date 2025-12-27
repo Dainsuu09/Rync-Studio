@@ -1,4 +1,4 @@
-/* Rync Studio - Modern Professional Design */
+/* Rync Studio - Enhanced Modern Professional Design */
 
 .App {
   scroll-behavior: smooth;
@@ -9,40 +9,57 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Custom scrollbar for dark mode */
+/* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 12px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #C1E8FF;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #021024;
 }
 
 ::-webkit-scrollbar-thumb {
   background: #5483B3;
-  border-radius: 5px;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: #7DA0CA;
+  background-clip: padding-box;
 }
 
-/* Button hover effects */
+/* Enhanced Button hover effects */
 button {
-  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
-button:hover {
-  transform: translateY(-1px);
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(84, 131, 179, 0.3);
 }
 
-button:active {
+button:active:not(:disabled) {
   transform: translateY(0);
 }
 
-/* Card hover effects */
-.group:hover {
-  transition: all 0.3s ease;
+/* Card hover effects with smooth animations */
+.card-hover-effect {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-hover-effect:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 60px rgba(84, 131, 179, 0.25);
+}
+
+.dark .card-hover-effect:hover {
+  box-shadow: 0 20px 60px rgba(193, 232, 255, 0.15);
 }
 
 /* Selection color */
@@ -58,8 +75,9 @@ button:active {
 
 /* Focus visible for accessibility */
 *:focus-visible {
-  outline: 2px solid #5483B3;
-  outline-offset: 2px;
+  outline: 3px solid #5483B3;
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 /* Image loading optimization */
@@ -74,15 +92,172 @@ body {
 }
 
 /* Smooth transitions for theme switching */
-* {
-  transition: background-color 0.3s ease, border-color 0.3s ease;
+.theme-transition {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
-/* Remove transitions from transforms to prevent issues */
-button,
-a,
-input,
-textarea,
-select {
-  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+/* Link hover effects */
+a {
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+a:hover {
+  transform: translateX(2px);
+}
+
+/* Glass morphism effect */
+.glass-effect {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.dark .glass-effect {
+  background: rgba(2, 16, 36, 0.7);
+  border: 1px solid rgba(193, 232, 255, 0.1);
+}
+
+/* Floating animation for hero elements */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.float-animation {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Gradient text effect */
+.gradient-text {
+  background: linear-gradient(135deg, #5483B3, #7DA0CA);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Shimmer effect for loading states */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.shimmer {
+  animation: shimmer 2s infinite;
+  background: linear-gradient(
+    to right,
+    #C1E8FF 0%,
+    #7DA0CA 50%,
+    #C1E8FF 100%
+  );
+  background-size: 1000px 100%;
+}
+
+/* Pulse animation for CTAs */
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(84, 131, 179, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 20px rgba(84, 131, 179, 0);
+  }
+}
+
+.pulse-animation {
+  animation: pulse 2s infinite;
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* Section divider with gradient */
+.section-divider {
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    #5483B3,
+    transparent
+  );
+  margin: 4rem 0;
+}
+
+/* Enhanced shadow utilities */
+.shadow-soft {
+  box-shadow: 0 4px 20px rgba(84, 131, 179, 0.15);
+}
+
+.dark .shadow-soft {
+  box-shadow: 0 4px 20px rgba(193, 232, 255, 0.1);
+}
+
+.shadow-elevated {
+  box-shadow: 0 10px 40px rgba(84, 131, 179, 0.2);
+}
+
+.dark .shadow-elevated {
+  box-shadow: 0 10px 40px rgba(193, 232, 255, 0.15);
+}
+
+/* Text gradient for headings */
+.heading-gradient {
+  background: linear-gradient(135deg, #052659 0%, #5483B3 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.dark .heading-gradient {
+  background: linear-gradient(135deg, #C1E8FF 0%, #7DA0CA 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Smooth page transitions */
+.page-transition {
+  transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+/* Icon animation on hover */
+.icon-hover {
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.icon-hover:hover {
+  transform: scale(1.15) rotate(5deg);
+}
+
+/* Premium border effect */
+.premium-border {
+  position: relative;
+  border: 2px solid transparent;
+  background: linear-gradient(white, white) padding-box,
+    linear-gradient(135deg, #5483B3, #7DA0CA) border-box;
+}
+
+.dark .premium-border {
+  background: linear-gradient(#021024, #021024) padding-box,
+    linear-gradient(135deg, #5483B3, #7DA0CA) border-box;
 }
